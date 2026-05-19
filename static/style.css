@@ -1,0 +1,250 @@
+:root {
+    /* High-contrast vibrant sky blue layout palette definitions */
+    --bg-gradient-start: #e0f2fe; 
+    --bg-gradient-end: #bae6fd; 
+    --card-bg: #ffffff;
+    --card-border: #93c5fd;
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    --accent-blue: #0284c7;
+    --accent-green: #16a34a;
+}
+
+/* LOCK SCROLL TO ENTIRE VIEWPORT LAYER */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    color: var(--text-main);
+    padding: 16px 24px;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* HIGH-VISIBILITY ACADEMIC HEADER */
+.academic-header {
+    background: #ffffff;
+    border-bottom: 4px solid var(--accent-blue);
+    padding: 12px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px;
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rit-logo {
+    height: 46px;
+    width: auto;
+    object-fit: contain;
+    align-self: flex-start;
+}
+
+.department-title {
+    font-size: 14px; /* Scaled up for optimal readability */
+    font-weight: 700;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.header-center {
+    text-align: right;
+}
+
+.project-tag {
+    background-color: #eab308;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 3px;
+}
+
+.header-center h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0369a1;
+}
+
+.guidance-text {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* WIDTH ADJUSTMENT: Left compressed to 25%, Right expanded to 75% for maximum image display */
+.dashboard-container {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    height: calc(100vh - 138px);
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+}
+
+.left-panel { width: 25%; }  /* Shrunk significantly to maximize space for your image box */
+.right-panel { width: 75%; } /* Expanded significantly */
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+}
+
+/* TYPOGRAPHY OVERHAULS BASED ON DIRECTED FEEDBACK */
+.large-card-title {
+    font-size: 16px !important; 
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-main);
+    margin-bottom: 10px;
+    border-left: 4px solid var(--accent-blue);
+    padding-left: 8px;
+}
+
+.large-subtitle {
+    font-size: 13px !important; 
+    font-weight: 600 !important;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.upload-card { height: 35%; }
+.thumbnails-card { height: 65%; }
+.viewport-card { height: 75%; } 
+.metrics-card { height: 25%; }
+
+/* FILE COMPONENT ENGINE STATIONS */
+.custom-file-upload {
+    display: block;
+    background-color: #f0f9ff;
+    border: 2px dashed #38bdf8;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.custom-file-upload:hover {
+    border-color: var(--accent-blue);
+    background-color: #e0f2fe;
+}
+.custom-file-upload span { font-weight: 700; color: var(--accent-blue); font-size: 14px; }
+.batch-status { font-size: 12px; margin-top: 6px; text-align: center; color: var(--text-muted); font-weight: 500; }
+
+.thumbnails-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.thumb-wrapper {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+    cursor: pointer;
+}
+.thumb-wrapper.active { border-color: var(--accent-blue); box-shadow: 0 0 6px rgba(2, 132, 199, 0.4); }
+.thumb-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.thumb-wrapper.processed::after {
+    content: "✓"; position: absolute; bottom: 2px; right: 2px;
+    background: var(--accent-green); color: white; font-size: 8px;
+    width: 12px; height: 12px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-weight: bold;
+}
+
+/* HUGE IMAGE VIEWPORT CONTAINER */
+.viewport-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.index-indicator { font-size: 12px; font-weight: 700; background: #ffffff; padding: 3px 12px; border-radius: 20px; border: 1px solid var(--card-border); }
+
+.image-display-frame {
+    background-color: #0f172a;
+    border-radius: 10px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid #cbd5e1;
+}
+.placeholder-text { color: #94a3b8; font-size: 13px; font-weight: 500; }
+.image-display-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.hidden-img { display: none; }
+
+/* BI-DIRECTIONAL UTILITY CONTROLS BUTTONS */
+.viewport-controls { margin-top: 8px; display: flex; justify-content: space-between; gap: 12px; }
+.nav-btn {
+    background-color: var(--accent-blue); color: white; border: none;
+    padding: 10px 24px; font-size: 13px; font-weight: 700; border-radius: 6px; cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); transition: background 0.15s;
+}
+.nav-btn:hover:not(:disabled) { background-color: #0369a1; }
+.nav-btn:disabled { background-color: #cbd5e1; color: #94a3b8; cursor: not-allowed; box-shadow: none; }
+
+/* TELEMETRY READOUT METRICS LAYOUTS */
+.metrics-inner-layout {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+    margin-bottom: 8px;
+}
+
+.metric-box {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.metric-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 2px; }
+.metric-value { font-size: 28px; font-weight: 900; }
+.color-count { color: var(--text-main); }
+.color-weight { color: var(--accent-green); }
+.unit-tag { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+.status-bar {
+    font-size: 12px; color: var(--accent-blue); background-color: #f0f9ff;
+    padding: 6px 12px; border-radius: 6px; border-left: 4px solid var(--accent-blue);
+    font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}

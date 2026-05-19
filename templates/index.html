@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSRIT Mini Project - Fish Biomass Estimation</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="academic-header">
+        <div class="header-left">
+            <img src="/static/msrit_logo.png" alt="RIT Logo" class="rit-logo">
+            <div class="department-title">Department of Electronics and Communication Engineering</div>
+        </div>
+        
+        <div class="header-center">
+            <span class="project-tag">MINI PROJECT</span>
+            <h2>AI-Based Fish Biomass Estimation Using Computer Vision</h2>
+            <p class="guidance-text">Under the guidance of <strong>Dr. C.G. Raghavendra</strong></p>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <section class="panel left-panel">
+            <div class="card upload-card">
+                <h3 class="large-card-title">Image Batch Manager</h3>
+                <p class="subtitle large-subtitle">Upload up to 10 validation images simultaneously</p>
+                
+                <label for="file-upload" class="custom-file-upload">
+                    <span>📁 Upload Images</span>
+                </label>
+                <input type="file" id="file-upload" accept="image/*" multiple style="display: none;">
+                
+                <div class="batch-status" id="batch-status">No images staged for testing.</div>
+            </div>
+
+            <div class="card thumbnails-card">
+                <h3 class="large-card-title">Batch Staging Queue</h3>
+                <div class="thumbnails-grid" id="thumbnails-container">
+                    </div>
+            </div>
+        </section>
+
+        <section class="panel right-panel">
+            <div class="card viewport-card">
+                <div class="viewport-header">
+                    <h3>Inference Analytical Viewport</h3>
+                    <div class="index-indicator" id="index-indicator">Staged: 0 / 0</div>
+                </div>
+                
+                <div class="image-display-frame" id="image-display-frame">
+                    <p class="placeholder-text" id="viewport-placeholder">Staged image evaluation viewport frame layout</p>
+                    <img id="annotated-viewport" class="hidden-img" alt="Inference Output Visualization">
+                </div>
+
+                <div class="viewport-controls">
+                    <button class="nav-btn" id="prev-btn" disabled>⮜ Previous Frame</button>
+                    <button class="nav-btn" id="next-btn" disabled>Next Frame ⮞</button>
+                </div>
+            </div>
+
+            <div class="card metrics-card">
+                <div class="metrics-inner-layout">
+                    <div class="metric-box">
+                        <span class="metric-label">Fish Count</span>
+                        <div class="metric-value color-count" id="metric-count">--</div>
+                        <span class="unit-tag">Individuals Identified</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Calculated Biomass</span>
+                        <div class="metric-value color-weight" id="metric-weight">--</div>
+                        <span class="unit-tag">Grams (wt = count * 1g)</span>
+                    </div>
+                </div>
+                <div class="status-bar" id="status-bar">System ready. Use Left/Right Arrow keys or buttons to navigate.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
